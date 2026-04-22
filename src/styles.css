@@ -1,0 +1,176 @@
+:root {
+  color-scheme: dark;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(100, 181, 246, 0.22), transparent 35%),
+    linear-gradient(180deg, #07111f 0%, #03060a 100%);
+  color: #f4f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button {
+  font: inherit;
+}
+
+.page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 20px 48px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+.eyebrow,
+.label {
+  color: #8dbbff;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+}
+
+.hero h1 {
+  margin: 8px 0 12px;
+  font-size: clamp(2.2rem, 6vw, 4.8rem);
+  line-height: 0.95;
+}
+
+.lead {
+  max-width: 60ch;
+  color: #bfd2eb;
+  font-size: 1.05rem;
+}
+
+.heroCard,
+.metricCard,
+.details {
+  background: rgba(5, 13, 24, 0.72);
+  border: 1px solid rgba(141, 187, 255, 0.2);
+  border-radius: 24px;
+  backdrop-filter: blur(18px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+}
+
+.heroCard {
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.heroCard strong,
+.metricCard strong,
+.infoRow strong {
+  display: block;
+  margin-top: 4px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.primary,
+.secondary {
+  border-radius: 999px;
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg, #8dbbff, #4dd0e1);
+  color: #03111f;
+  font-weight: 700;
+}
+
+.secondary {
+  background: transparent;
+  color: #dbe8ff;
+  border-color: rgba(141, 187, 255, 0.25);
+}
+
+.primary:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.error {
+  margin: 0;
+  color: #ff9fa8;
+}
+
+.grid {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metricCard {
+  padding: 18px;
+  min-height: 116px;
+}
+
+.metricCard strong {
+  font-size: 1.8rem;
+  line-height: 1.1;
+}
+
+.details {
+  margin-top: 24px;
+  padding: 20px;
+}
+
+.infoRow {
+  display: grid;
+  grid-template-columns: minmax(180px, 240px) 1fr;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(141, 187, 255, 0.12);
+}
+
+.infoRow:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .infoRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding-inline: 14px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricCard strong {
+    font-size: 1.5rem;
+  }
+}
